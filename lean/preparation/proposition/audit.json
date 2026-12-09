@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantifiers also admit an empty carrier and disconnected graphs. The edgeless branch covers the empty graph and every graph on one vertex.",
+      "clause": "finite-simple-graph",
+      "conclusion": "The claimed least rank is evaluated separately for each finite simple graph, with its own vertex count, vertex degrees and collection of admissible block families.",
+      "definitions": "SimpleGraph supplies an irreflexive symmetric adjacency relation. Fintype supplies the vertices, and V in Type admits a representative of every finite graph up to relabeling.",
+      "dependencies": "Mathlib's SimpleGraph, Fintype and adjacency decision instances provide the graph data used by the frozen definitions.",
+      "hypotheses": "Decidable equality and decidable adjacency let the target form finite sets and count neighbors. Both instances are available on every finite graph, so they impose no mathematical restriction.",
+      "nonvacuity": "On a two-element carrier the single-edge graph is an instance with positive rank. The edgeless graph on that carrier separately tests the zero branch.",
+      "quantifiers": "The outer universal binders range over every finite vertex carrier and every simple graph on that carrier, before any matrix or candidate rank is considered.",
+      "scope_and_credit": "Section 2, printed page 3, describes simple graphs and real graph matrices. The original request for their full-spark minimum appears in the final paragraph of section 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an edgeless graph every permitted matrix is diagonal. With an empty carrier there are no ordered pairs to constrain.",
+      "clause": "real-exact-pattern",
+      "conclusion": "Any real matrix satisfying this predicate has the required graph. The symmetry of adjacency guarantees symmetry of the nonzero pattern while allowing independent nonzero values.",
+      "definitions": "Matrix V V ℝ has one row and one column per vertex. The equivalence prescribes exactly the nonzero off-diagonal pattern used to define CSym(G).",
+      "dependencies": "The frozen predicate uses Mathlib's Matrix, real numbers and SimpleGraph.Adj. The pinned TrureTuring HasGraphPattern has the same body at the real field.",
+      "hypotheses": "The constraint is conditional on distinct indices. Both positions of an edge are nonzero and both positions of a nonedge are zero. Diagonal entries are free.",
+      "nonvacuity": "Giving each ordered edge entry value one and every other entry value zero realizes the pattern on any graph. Choosing full spark is a separate condition on the resulting matrix.",
+      "quantifiers": "The predicate checks every ordered pair of distinct vertices of the fixed graph, so it includes both matrix entries associated with each undirected edge.",
+      "scope_and_credit": "Section 2, page 3, distinguishes CSym(G) from the numerically symmetric class Sym(G). The question on page 21 explicitly asks for the CSym(G) parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At rank zero the empty family is linearly independent. At full column rank only the entire column set has the tested size, and the spark convention gives n plus one.",
+      "clause": "full-spark-columns",
+      "conclusion": "All rank-size column sets are independent exactly when spark equals rank plus one. The rank bound prevents any larger independent set, and the convention for independent full column sets gives the same result.",
+      "definitions": "Each element of the subtype C indexes the corresponding column vector in V → ℝ. LinearIndependent over ℝ tests these columns together, using distinct indices even if vector values coincide.",
+      "dependencies": "Mathlib supplies Matrix.rank, Matrix.col and LinearIndependent. The pinned upstream IsFullSpark tests the same column family, with the scalar field specialized to ℝ.",
+      "hypotheses": "Only subsets of size exactly rank are tested. Any smaller dependent set could be extended to a rank-size subset because the rank is at most the number of columns.",
+      "nonvacuity": "For a rank-one matrix the condition requires every column to be nonzero. A matrix of all ones on the two-vertex edge meets that condition, whereas a rank-one matrix with a zero column fails it.",
+      "quantifiers": "For a fixed matrix A the predicate ranges over every column-index subset C whose cardinality equals the rank of A itself.",
+      "scope_and_credit": "Section 6, page 17, defines spark and proves the uniform matroid equivalence in Proposition 6.3 and Corollary 6.4. The rank-size column test is that equivalence expressed directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset gives the empty union. An isolated singleton contributes only itself, giving surplus zero.",
+      "clause": "closed-neighborhoods",
+      "conclusion": "The union is exactly N_G[B]. It contains B, so its cardinality minus the cardinality of B in Lean is the ordinary nonnegative surplus.",
+      "definitions": "neighborFinset is the set of adjacent vertices. Inserting v adds the vertex itself, and biUnion takes their union with overlapping vertices counted only once.",
+      "dependencies": "Mathlib supplies G.neighborFinset, Finset.insert and Finset.biUnion. TrureTuring's closedRow and closedRows use the same constructions.",
+      "hypotheses": "Finite V and decidable adjacency allow neighbor enumeration. The definition applies to every subset of V, and the block criterion subsequently uses the nonempty ones.",
+      "nonvacuity": "For a singleton at a vertex of degree d, the closed neighborhood has d plus one elements and the surplus is exactly d.",
+      "quantifiers": "For each fixed graph and any finite vertex subset B, the finite union includes the closed neighborhood of every vertex of B.",
+      "scope_and_credit": "Section 2, page 3, gives the vertex closed neighborhood. Taking its union over a block is part of the TrureTuring formula incorporated into the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Families with zero or one member are outside the premise. For two blocks the factor t minus one is one and both neighborhood surpluses are counted.",
+      "clause": "disjoint-block-inequality",
+      "conclusion": "The product k × (t − 1) is at most the sum of the individual closed-neighborhood surpluses. Each difference on the right is nonnegative because its neighborhood includes the block.",
+      "definitions": "PairwiseDisjoint id tests disjointness between distinct member subsets. The cardinality of the family is t, and the finite sum is invariant under the ordering used to list those blocks.",
+      "dependencies": "The arithmetic uses natural cardinalities and Finset.sum. The formula uses the frozen closed neighborhood union, matching TrureTuring's BlockInequalities with renamed helpers.",
+      "hypotheses": "Each of the blocks is nonempty and each pair of distinct blocks is disjoint. Their union can be any subset of the carrier, including a proper subset.",
+      "nonvacuity": "In Example 6.11 take the two outer triples of the joined K₄ copies. Their closed neighborhoods each have four vertices, and this eligible family omits the shared vertex and forces k ≤ 2.",
+      "quantifiers": "For each candidate k the inequality applies to every finite family of at least two eligible subsets. Every indexed family in the manuscript can be enumerated as a Finset because its nonempty disjoint blocks are distinct.",
+      "scope_and_credit": "The disjoint-block criterion is TrureTuring's answer to the source question. The two triples in the authors' Example 6.11 illustrate the criterion on the graph they analyze.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single isolated vertex forces k to be zero. On an empty carrier n is zero and the candidate set contains only zero, even though the vertex and block tests impose no constraints.",
+      "clause": "largest-degree-bounded-nullity",
+      "conclusion": "The supremum is attained within the filtered set and dominates every admissible k. The result is a graph quantity determined solely by degrees and neighborhood surpluses.",
+      "definitions": "Finset.range (n + 1) is the displayed inclusive interval. Filtering imposes the degree and block conditions jointly, and sup id takes the largest remaining natural number.",
+      "dependencies": "The frozen construction uses Fintype.card, Finset.range, Finset.filter, Finset.sup and G.degree. The corresponding TrureTuring definitions use the same finite filter and supremum.",
+      "hypotheses": "Zero satisfies every degree bound and makes the left side of every block inequality zero. This ensures the filtered finite set is nonempty for each graph.",
+      "nonvacuity": "For the single edge on two vertices both degrees are one. The only eligible family consists of the two singleton blocks, and their surpluses sum to two, so the largest k is one.",
+      "quantifiers": "The candidate k ranges over every natural number from zero through n inclusive. For each k the filter checks every vertex and every eligible block family.",
+      "scope_and_credit": "TrureTuring supplies the extremal graph parameter. For a graph with an edge it can equally be evaluated as a finite minimum of the degree bounds and the integer quotients of block surpluses by t minus one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an edgeless graph the zero matrix has the required support and full spark, including when V is empty. A graph with both an edge and an isolate has k equal to zero and formula value n.",
+      "clause": "graph-formula-branches",
+      "conclusion": "The formula gives zero on each edgeless graph and a positive integer n minus the admissible maximum on each graph with an edge. The range check makes the subtraction exact in natural numbers.",
+      "definitions": "The bottom SimpleGraph is the graph with empty adjacency on the given carrier. In the other branch the expression subtracts the graph's largest admissible k from its vertex count.",
+      "dependencies": "The frozen formula uses classical equality on SimpleGraph, Mathlib's bottom graph and natural subtraction. TrureTuring proves the zero-rank case and applies a positive-rank criterion to the other branch.",
+      "hypotheses": "The second branch has an edge and thus vertices. At each vertex the degree is less than n, so the degree bound forces the admissible maximum to be strictly below n.",
+      "nonvacuity": "The edgeless graph on two vertices and the single edge on two vertices exercise the two values zero and one. The all-ones matrix realizes the latter value.",
+      "quantifiers": "Each finite simple graph enters exactly one of the branches according to whether it has an adjacent pair of vertices.",
+      "scope_and_credit": "The case split and the degree and neighborhood formula are supplied by TrureTuring. The paper gives the two joined K₄ graphs as a worked value of the same nfsr(G).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When G is edgeless the zero matrix supplies membership and every natural rank is at least zero. With an edge, the degree bound makes the proposed rank positive and the upstream feasibility theorem applies.",
+      "clause": "attained-least-feasible-rank",
+      "conclusion": "The formula value itself is in the set and every member is at least that value. In particular the source's minimum exists and equals the proposed graph formula.",
+      "definitions": "feasibleRanks is the set of r with a real matrix having exact graph pattern, full spark and rank r. IsLeast combines membership with being a lower bound of that set.",
+      "dependencies": "Mathlib supplies IsLeast. The second conjunct of the pinned D5.FullSpark.minimum_rank_eq is this precise leastness theorem after specialization to ℝ and unfolding the frozen definitions.",
+      "hypotheses": "Both conjuncts deal with exactly the same feasible-rank predicate. The target has no assumption that a feasible matrix already exists, since attainment requires a witness for each graph.",
+      "nonvacuity": "An attaining matrix is mandatory even when the lower-bound statement alone would hold for an empty set. Example 6.11 exhibits rank five and excludes rank four at its stated lower bound.",
+      "quantifiers": "For each fixed graph, membership requires one real matrix realizing the formula rank. The lower-bound conjunct ranges over all natural ranks realized by qualifying real matrices for that graph.",
+      "scope_and_credit": "The four authors define nfsr(G) immediately before equation (6.1) and ask for the general formula in section 6. The pinned TrureTuring proof supplies the general attained minimum.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0891202aaa0b6d03f7c52e2637b6905fbc6bc3a56af24c66d8b5e59079bafdde",
+  "repository": "lean4human/L4H-20261209-093409-BB16-CombinatoriallySymmetricFullSparkMinimumRank",
+  "reviewer_operation": "site-review-guzQgTZ9Gjutns6Jbe1Yjptin7QTlYB647Gob8D_5Pg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source asks for a closed formula for nfsr(G) in the final paragraph of section 6, page 21. Equation (6.1) and the definition immediately before it, page 18, specify the parameter in the class CSym(G). Section 2, page 3, gives the real square-matrix class with exact off-diagonal pattern and free diagonal. Section 6, page 17, defines full spark, including the convention for independent full column sets. The frozen manuscript proposes TrureTuring's formula and the Lean target covers every finite simple graph. The candidate-nullity filter uses every vertex and every disjoint nonempty block family of size at least two, including those whose union is proper. The largest admissible nullity is explicitly determined by these graph quantities. Equivalently, on a graph with an edge it is the finite minimum over n, the vertex degrees and the floors of each block-surplus sum divided by the positive integer (t − 1). IsLeast certifies the value as both attained and a lower bound. Rank zero is correctly attained on edgeless graphs. Example 6.11 evaluates one graph in the source, while the proposed formula and general proof are credited to TrureTuring at the pinned commit. The same paper's question on symmetric maximum nullity and the earlier strict fort-transversal gap have distinct conclusions.",
+  "source_digest": "dd9e63146d612a95e8ec869a1b971ff4dd243a7ba8e983091dd9c6cd6c5c47cb",
+  "target_id": "proposition"
+}
