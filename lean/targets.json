@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-093409-BB16-CombinatoriallySymmetricFullSparkMinimumRank",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Find a closed formula for $\\operatorname{nfsr}(G)$, the least rank of a real full-spark matrix in $\\mathrm{CSym}(G)$.\n\nThe proposed formula is $0$ if $G$ has no edges and $n-k_*$ otherwise. Here $n=|V|$ and $k_*$ is the largest integer $0\\le k\\le n$ satisfying $k\\le\\deg_G(v)$ for every $v\\in V$ and\n$$\nk(t-1)\\le \\sum_{i=1}^{t}\\bigl(|N_G[B_i]|-|B_i|\\bigr)\n$$\nfor every family of $t\\ge2$ pairwise disjoint nonempty subsets $B_1,\\ldots,B_t$ of $V$. Show that the formula gives a rank attained by some full-spark matrix in $\\mathrm{CSym}(G)$ and that every full-spark matrix in $\\mathrm{CSym}(G)$ has at least this rank.",
+          "title": "Minimum full-spark rank of a combinatorially symmetric graph matrix",
+          "value": "The formula computes the least feasible rank directly from the graph’s degrees and closed neighborhoods. It complements the formulas in Theorem 6.7 for symmetric matrices and for matroids whose circuits are forts."
+        },
+        "zh": {
+          "statement": "求 $\\operatorname{nfsr}(G)$ 的闭式公式，其中 $\\operatorname{nfsr}(G)$ 是 $\\mathrm{CSym}(G)$ 中满火花实矩阵的最小秩。\n\n若 $G$ 无边，公式给出最小秩 $0$。若 $G$ 有边，公式给出 $n-k_*$。这里 $n=|V|$，而 $k_*$ 是满足下列条件的最大整数 $0\\le k\\le n$。每个顶点 $v\\in V$ 都满足 $k\\le\\deg_G(v)$，且对任意 $t\\ge2$ 个两两不交的非空顶点子集 $B_1,\\ldots,B_t$，都有\n$$\nk(t-1)\\le \\sum_{i=1}^{t}\\bigl(|N_G[B_i]|-|B_i|\\bigr).\n$$\n证明 $\\mathrm{CSym}(G)$ 中存在满火花矩阵达到公式给出的秩，且其中每个满火花矩阵的秩都至少为该值。",
+          "title": "图的组合对称满火花最小秩",
+          "value": "公式用图的顶点度和闭邻域算出可达到的最小秩，与定理 6.7 关于实对称矩阵及电路均为 fort 的拟阵的两个公式相配。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Louis Deaett",
+          "Veronika Furst",
+          "John Hutchens",
+          "Lon Mitchell"
+        ],
+        "locator": "arXiv:2611.01102v1, §6, final paragraph, printed and PDF p. 21, “it would be of interest to find a closed formula for nfsr(G)”. The parameter is defined immediately before (6.1) on p. 18. See §2, p. 3 for CSym(G) and §6, p. 17 for full spark.",
+        "path": "README.md",
+        "prior_credit": "Deaett, Furst, Hutchens, and Mitchell ask for the formula in §6 and compute one graph in Example 6.11. TrureTuring supplies the degree and closed-neighborhood formula and its attained minimum theorem over infinite fields. This target takes the real-field instance of that theorem.",
+        "revision": "0979fd0ec25a913d37b2abddb2441b0f031642bf",
+        "sha256": "dd9e63146d612a95e8ec869a1b971ff4dd243a7ba8e983091dd9c6cd6c5c47cb"
+      },
+      "state": "preparing",
+      "target_digest": "186e2bba0c4ee1d18117c82b865ffb323e5f86d3b23986c06e10d9195cf0c3e5"
+    }
+  }
 }
