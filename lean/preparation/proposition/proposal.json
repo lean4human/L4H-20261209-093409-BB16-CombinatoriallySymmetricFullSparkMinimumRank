@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be any finite simple graph.",
+      "id": "finite-simple-graph",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $\\mathrm{CSym}(G)$ consists of matrices $A\\in\\mathbb R^{V\\times V}$ with $A_{ij}\\ne0$ exactly when $\\{i,j\\}\\in E$ for distinct $i,j$. The diagonal is arbitrary.",
+      "id": "real-exact-pattern",
+      "lean_fragment": "def DeaettFullSpark.HasGraphPattern (A : Matrix V V ℝ) : Prop :=\n  ∀ i j, i ≠ j → (A i j ≠ 0 ↔ G.Adj i j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $r=\\operatorname{rank}(A)$, full spark means every $r$-element set of columns is linearly independent.",
+      "id": "full-spark-columns",
+      "lean_fragment": "def DeaettFullSpark.IsFullSpark (A : Matrix V V ℝ) : Prop :=\n  ∀ C : Finset V, C.card = A.rank → LinearIndependent ℝ (fun j : C => A.col j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The closed neighborhood $N_G[B]$ is the union of the closed neighborhoods of vertices in $B$.",
+      "id": "closed-neighborhoods",
+      "lean_fragment": "def DeaettFullSpark.closedNeighborhood (v : V) : Finset V :=\n  insert v (G.neighborFinset v)\n\ndef DeaettFullSpark.closedNeighborhoodOfSet (B : Finset V) : Finset V :=\n  B.biUnion (DeaettFullSpark.closedNeighborhood G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k(t-1)\\le \\sum_{i=1}^{t}\\bigl(|N_G[B_i]|-|B_i|\\bigr)\n$$\nfor every family of $t\\ge2$ pairwise disjoint nonempty subsets $B_1,\\ldots,B_t$ of $V$.",
+      "id": "disjoint-block-inequality",
+      "lean_fragment": "∀ blocks : Finset (Finset V),\n    (↑blocks : Set (Finset V)).PairwiseDisjoint id →\n    (∀ B ∈ blocks, B.Nonempty) → 2 ≤ blocks.card →\n    k * (blocks.card - 1) ≤\n      ∑ B ∈ blocks, ((DeaettFullSpark.closedNeighborhoodOfSet G B).card - B.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $n=|V|$ and $k_*$ is the largest integer $0\\le k\\le n$ satisfying $k\\le\\deg_G(v)$ for every $v\\in V$ and",
+      "id": "largest-degree-bounded-nullity",
+      "lean_fragment": "exact (Finset.range (Fintype.card V + 1)).filter fun k =>\n    (∀ v, k ≤ G.degree v) ∧ DeaettFullSpark.BlockInequalities G k\n\nnoncomputable def DeaettFullSpark.maximumAdmissibleNullity : ℕ :=\n  (DeaettFullSpark.admissibleNullities G).sup id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The proposed formula is $0$ if $G$ has no edges and $n-k_*$ otherwise.",
+      "id": "graph-formula-branches",
+      "lean_fragment": "exact if G = ⊥ then 0 else Fintype.card V - DeaettFullSpark.maximumAdmissibleNullity G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the formula gives a rank attained by some full-spark matrix in $\\mathrm{CSym}(G)$ and that every full-spark matrix in $\\mathrm{CSym}(G)$ has at least this rank.",
+      "id": "attained-least-feasible-rank",
+      "lean_fragment": "IsLeast (DeaettFullSpark.feasibleRanks G) (DeaettFullSpark.minimumRankFormula G)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0979fd0ec25a913d37b2abddb2441b0f031642bf",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the minimum directly from vertex degrees and closed-neighborhood surpluses. Its least-element conclusion requires a real full-spark matrix attaining the formula and a lower bound for every eligible matrix.",
+      "credit": "Louis Deaett, Veronika Furst, John Hutchens and Lon Mitchell ask the general question and compute Example 6.11 in arXiv:2611.01102v1. TrureTuring supplies the proposed formula and its attained minimum theorem over infinite fields.",
+      "motivation": "The authors ask for a closed formula for the minimum full-spark rank in CSym(G), alongside the formulas for symmetric matrices and for matroids whose circuits are forts.",
+      "statement": "Find a closed formula for $\\operatorname{nfsr}(G)$, the least rank of a real full-spark matrix in $\\mathrm{CSym}(G)$.\n\nThe proposed formula is $0$ if $G$ has no edges and $n-k_*$ otherwise. Here $n=|V|$ and $k_*$ is the largest integer $0\\le k\\le n$ satisfying $k\\le\\deg_G(v)$ for every $v\\in V$ and\n$$\nk(t-1)\\le \\sum_{i=1}^{t}\\bigl(|N_G[B_i]|-|B_i|\\bigr)\n$$\nfor every family of $t\\ge2$ pairwise disjoint nonempty subsets $B_1,\\ldots,B_t$ of $V$. Show that the formula gives a rank attained by some full-spark matrix in $\\mathrm{CSym}(G)$ and that every full-spark matrix in $\\mathrm{CSym}(G)$ has at least this rank.",
+      "title": "Minimum full-spark rank of a combinatorially symmetric graph matrix"
+    },
+    "zh": {
+      "contribution": "冻结命题用顶点度和闭邻域的基数差给出最小秩，并要求存在矩阵达到公式值，且所有符合条件的满火花矩阵的秩都至少为该值。",
+      "credit": "Louis Deaett、Veronika Furst、John Hutchens 和 Lon Mitchell 在论文第 6 节提出一般问题，并在例 6.11 算出一个特例。TrureTuring 给出一般公式及任意无限域上的可达到最小秩定理，本站命题取实数域。",
+      "motivation": "论文在实对称矩阵与电路均为 fort 的拟阵已有公式的背景下，提出求组合对称满火花实矩阵的最小秩闭式公式。",
+      "statement": "求 $\\operatorname{nfsr}(G)$ 的闭式公式，其中 $\\operatorname{nfsr}(G)$ 是 $\\mathrm{CSym}(G)$ 中满火花实矩阵的最小秩。\n\n若 $G$ 无边，公式给出最小秩 $0$。若 $G$ 有边，公式给出 $n-k_*$。这里 $n=|V|$，而 $k_*$ 是满足下列条件的最大整数 $0\\le k\\le n$。每个顶点 $v\\in V$ 都满足 $k\\le\\deg_G(v)$，且对任意 $t\\ge2$ 个两两不交的非空顶点子集 $B_1,\\ldots,B_t$，都有\n$$\nk(t-1)\\le \\sum_{i=1}^{t}\\bigl(|N_G[B_i]|-|B_i|\\bigr).\n$$\n证明 $\\mathrm{CSym}(G)$ 中存在满火花矩阵达到公式给出的秩，且其中每个满火花矩阵的秩都至少为该值。",
+      "title": "图的组合对称满火花最小秩"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-093409-BB16-CombinatoriallySymmetricFullSparkMinimumRank",
+  "review_scope": {
+    "boundary_cases": "The edgeless clause includes the empty graph and permits the zero matrix. For graphs with an edge the formula is positive, and an isolated vertex forces the formula to equal the number of vertices.",
+    "correspondence": {
+      "conclusion": "The edgeless branch returns zero. For a graph with an edge the rank is n minus the greatest admissible nullity. The frozen IsLeast conclusion proves both attainment and the lower bound for every eligible matrix.",
+      "correspondence": "The exact support predicate is CSym(G) of page 3. Uniformity of the column matroid gives the full-spark criterion of page 17. The finite filter, neighborhood sums and least-element predicate state and verify a graph formula for the minimum defined on page 18.",
+      "definitions": "The frozen target uses real square matrices indexed by the graph vertices, exact off-diagonal adjacency, full spark via rank-sized column sets, closed neighborhoods, and a finite graph-only rank formula.",
+      "hypotheses": "The graph is any finite simple graph. The matrix pattern permits arbitrary diagonal entries. Candidate nullities are bounded by every degree and tested against all pairwise disjoint nonempty families of at least two vertex subsets.",
+      "reviewer": "site-review-guzQgTZ9Gjutns6Jbe1Yjptin7QTlYB647Gob8D_5Pg",
+      "scope": "The registered proposition answers the full real combinatorially symmetric rank question. The authors posed the question and evaluated Example 6.11. TrureTuring supplies the general formula and the infinite-field proof specialized here to ℝ.",
+      "source_statement": "Deaett, Furst, Hutchens and Mitchell, arXiv:2611.01102v1, section 6 final paragraph, printed and PDF page 21, ask for a closed formula for nfsr(G). The definition precedes equation (6.1) on page 18."
+    },
+    "dependencies": "The target depends only on the listed Mathlib imports. The proposed proof uses the real specialization of the exact least-rank component in D5.FullSpark.minimum_rank_eq at TrureTuring commit 837f9c718ae0607cf45876459311ba4677717d22.",
+    "domains": "The graph vertex set is finite and the matrices and all column independence tests are over ℝ. The k and rank variables, vertex counts, degrees and block cardinalities are natural numbers.",
+    "nonvacuity": "Zero belongs to every candidate-nullity set. The proposition requires an actual rank-minimizing matrix for every graph. The single edge has admissible maximum one and the all-ones matrix attains rank one.",
+    "preparer": "site-publication-0979fd0ec25a913d37b2abddb2441b0f031642bf",
+    "reviewer": "site-review-guzQgTZ9Gjutns6Jbe1Yjptin7QTlYB647Gob8D_5Pg",
+    "source_sha256": "dd9e63146d612a95e8ec869a1b971ff4dd243a7ba8e983091dd9c6cd6c5c47cb",
+    "target_digest": "186e2bba0c4ee1d18117c82b865ffb323e5f86d3b23986c06e10d9195cf0c3e5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Louis Deaett",
+      "Veronika Furst",
+      "John Hutchens",
+      "Lon Mitchell"
+    ],
+    "locator": "arXiv:2611.01102v1, §6, final paragraph, printed and PDF p. 21, “it would be of interest to find a closed formula for nfsr(G)”. The parameter is defined immediately before (6.1) on p. 18. See §2, p. 3 for CSym(G) and §6, p. 17 for full spark.",
+    "path": "README.md",
+    "prior_credit": "Deaett, Furst, Hutchens, and Mitchell ask for the formula in §6 and compute one graph in Example 6.11. TrureTuring supplies the degree and closed-neighborhood formula and its attained minimum theorem over infinite fields. This target takes the real-field instance of that theorem.",
+    "revision": "0979fd0ec25a913d37b2abddb2441b0f031642bf",
+    "sha256": "dd9e63146d612a95e8ec869a1b971ff4dd243a7ba8e983091dd9c6cd6c5c47cb"
+  },
+  "source_digest": "dd9e63146d612a95e8ec869a1b971ff4dd243a7ba8e983091dd9c6cd6c5c47cb",
+  "sources": {
+    "README.md": {
+      "sha256": "dd9e63146d612a95e8ec869a1b971ff4dd243a7ba8e983091dd9c6cd6c5c47cb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Combinatorics.SimpleGraph.Finite\nimport Mathlib.Data.Finset.Max\nimport Mathlib.Data.Real.Basic\nimport Mathlib.LinearAlgebra.Matrix.Rank\nimport Mathlib.Order.Bounds.Defs\n\nopen scoped BigOperators\n\n\nvariable {V : Type} [Fintype V] [DecidableEq V]\nvariable (G : SimpleGraph V) [DecidableRel G.Adj]\n\n/-- The off-diagonal nonzero entries are exactly the edges of `G`. -/\ndef DeaettFullSpark.HasGraphPattern (A : Matrix V V ℝ) : Prop :=\n  ∀ i j, i ≠ j → (A i j ≠ 0 ↔ G.Adj i j)\n\n/-- Every subset of columns of size equal to the rank is linearly independent. -/\ndef DeaettFullSpark.IsFullSpark (A : Matrix V V ℝ) : Prop :=\n  ∀ C : Finset V, C.card = A.rank → LinearIndependent ℝ (fun j : C => A.col j)\n\ndef DeaettFullSpark.feasibleRanks : Set ℕ :=\n  {r | ∃ A : Matrix V V ℝ,\n    DeaettFullSpark.HasGraphPattern G A ∧ DeaettFullSpark.IsFullSpark A ∧ A.rank = r}\n\ndef DeaettFullSpark.closedNeighborhood (v : V) : Finset V :=\n  insert v (G.neighborFinset v)\n\ndef DeaettFullSpark.closedNeighborhoodOfSet (B : Finset V) : Finset V :=\n  B.biUnion (DeaettFullSpark.closedNeighborhood G)\n\ndef DeaettFullSpark.BlockInequalities (k : ℕ) : Prop :=\n  ∀ blocks : Finset (Finset V),\n    (↑blocks : Set (Finset V)).PairwiseDisjoint id →\n    (∀ B ∈ blocks, B.Nonempty) → 2 ≤ blocks.card →\n    k * (blocks.card - 1) ≤\n      ∑ B ∈ blocks, ((DeaettFullSpark.closedNeighborhoodOfSet G B).card - B.card)\n\nnoncomputable def DeaettFullSpark.admissibleNullities : Finset ℕ := by\n  classical\n  exact (Finset.range (Fintype.card V + 1)).filter fun k =>\n    (∀ v, k ≤ G.degree v) ∧ DeaettFullSpark.BlockInequalities G k\n\nnoncomputable def DeaettFullSpark.maximumAdmissibleNullity : ℕ :=\n  (DeaettFullSpark.admissibleNullities G).sup id\n\nnoncomputable def DeaettFullSpark.minimumRankFormula : ℕ := by\n  classical\n  exact if G = ⊥ then 0 else Fintype.card V - DeaettFullSpark.maximumAdmissibleNullity G\n\n\n/-- Deaett–Furst–Hutchens–Mitchell, arXiv:2611.01102v1, §6, p. 21.\nThe proposed formula gives an attained minimum for real full-spark graph matrices. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    IsLeast (DeaettFullSpark.feasibleRanks G) (DeaettFullSpark.minimumRankFormula G)\n",
+    "state": "preparing",
+    "target_digest": "186e2bba0c4ee1d18117c82b865ffb323e5f86d3b23986c06e10d9195cf0c3e5"
+  },
+  "target_id": "proposition"
+}

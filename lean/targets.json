@@ -24,6 +24,30 @@
           "value": "公式用图的顶点度和闭邻域算出可达到的最小秩，与定理 6.7 关于实对称矩阵及电路均为 fort 的拟阵的两个公式相配。"
         }
       },
+      "review": {
+        "boundary_cases": "The edgeless clause includes the empty graph and permits the zero matrix. For graphs with an edge the formula is positive, and an isolated vertex forces the formula to equal the number of vertices.",
+        "correspondence": {
+          "conclusion": "The edgeless branch returns zero. For a graph with an edge the rank is n minus the greatest admissible nullity. The frozen IsLeast conclusion proves both attainment and the lower bound for every eligible matrix.",
+          "correspondence": "The exact support predicate is CSym(G) of page 3. Uniformity of the column matroid gives the full-spark criterion of page 17. The finite filter, neighborhood sums and least-element predicate state and verify a graph formula for the minimum defined on page 18.",
+          "definitions": "The frozen target uses real square matrices indexed by the graph vertices, exact off-diagonal adjacency, full spark via rank-sized column sets, closed neighborhoods, and a finite graph-only rank formula.",
+          "hypotheses": "The graph is any finite simple graph. The matrix pattern permits arbitrary diagonal entries. Candidate nullities are bounded by every degree and tested against all pairwise disjoint nonempty families of at least two vertex subsets.",
+          "reviewer": "site-review-guzQgTZ9Gjutns6Jbe1Yjptin7QTlYB647Gob8D_5Pg",
+          "scope": "The registered proposition answers the full real combinatorially symmetric rank question. The authors posed the question and evaluated Example 6.11. TrureTuring supplies the general formula and the infinite-field proof specialized here to ℝ.",
+          "source_statement": "Deaett, Furst, Hutchens and Mitchell, arXiv:2611.01102v1, section 6 final paragraph, printed and PDF page 21, ask for a closed formula for nfsr(G). The definition precedes equation (6.1) on page 18."
+        },
+        "dependencies": "The target depends only on the listed Mathlib imports. The proposed proof uses the real specialization of the exact least-rank component in D5.FullSpark.minimum_rank_eq at TrureTuring commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "domains": "The graph vertex set is finite and the matrices and all column independence tests are over ℝ. The k and rank variables, vertex counts, degrees and block cardinalities are natural numbers.",
+        "evidence": {
+          "audit_sha256": "1912b313c30db130feaf5e90eae9cd3916e6c07e630a088999b3a42eecd9b0d4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0891202aaa0b6d03f7c52e2637b6905fbc6bc3a56af24c66d8b5e59079bafdde"
+        },
+        "nonvacuity": "Zero belongs to every candidate-nullity set. The proposition requires an actual rank-minimizing matrix for every graph. The single edge has admissible maximum one and the all-ones matrix attains rank one.",
+        "preparer": "site-publication-0979fd0ec25a913d37b2abddb2441b0f031642bf",
+        "reviewer": "site-review-guzQgTZ9Gjutns6Jbe1Yjptin7QTlYB647Gob8D_5Pg",
+        "source_sha256": "dd9e63146d612a95e8ec869a1b971ff4dd243a7ba8e983091dd9c6cd6c5c47cb",
+        "target_digest": "186e2bba0c4ee1d18117c82b865ffb323e5f86d3b23986c06e10d9195cf0c3e5"
+      },
       "source": {
         "authors": [
           "Louis Deaett",
@@ -37,7 +61,7 @@
         "revision": "0979fd0ec25a913d37b2abddb2441b0f031642bf",
         "sha256": "dd9e63146d612a95e8ec869a1b971ff4dd243a7ba8e983091dd9c6cd6c5c47cb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "186e2bba0c4ee1d18117c82b865ffb323e5f86d3b23986c06e10d9195cf0c3e5"
     }
   }
